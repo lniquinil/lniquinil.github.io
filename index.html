@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Gabriel Niquini Cordeiro — Chemical Engineer</title>
+<meta name="description" content="João Gabriel Niquini Cordeiro — Chemical Engineering student at UFMG. Computational tools for mineral processing and water resources.">
+<meta name="author" content="João Gabriel Niquini Cordeiro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f5f2ec;
+    --bg2:#ffffff;
+    --bg3:#ebe6dc;
+    --paper:#fafaf7;
+    --border:#d8d1c4;
+    --border2:#bcb39f;
+    --ink:#1a1f1e;
+    --ink2:#3d4540;
+    --muted:#6f7670;
+    --muted2:#8c9088;
+    --accent:#2d4a3e;
+    --accent2:#516b5d;
+    --rust:#9a4f2b;
+    --ochre:#b8893d;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink2);
+    font-family:var(--sans);
+    font-size:14px;
+    line-height:1.65;
+    min-height:100vh;
+  }
+  [data-lang-pt]{display:none}
+  body.pt [data-lang-en]{display:none}
+  body.pt [data-lang-pt]{display:inline}
+  body.pt .lang-block [data-lang-en]{display:none}
+  body.pt .lang-block [data-lang-pt]{display:block}
+  .lang-block [data-lang-pt]{display:none}
+  .lang-block [data-lang-en]{display:block}
+
+  /* TOPBAR */
+  .topbar{
+    background:var(--bg2);
+    border-bottom:1px solid var(--border);
+    padding:0 48px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-mark{
+    width:22px;
+    height:22px;
+    border:1.5px solid var(--accent);
+    transform:rotate(45deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .brand-mark::after{
+    content:'';
+    width:6px;
+    height:6px;
+    background:var(--accent);
+  }
+  .brand-text{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:15px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .brand-text span{color:var(--muted);font-weight:400}
+  .nav{display:flex;gap:24px;align-items:center}
+  .nav a{
+    font-size:13px;
+    color:var(--muted);
+    text-decoration:none;
+    font-weight:400;
+    transition:color .15s;
+  }
+  .nav a:hover{color:var(--ink)}
+  .nav .cta{
+    background:var(--accent);
+    color:#fff !important;
+    padding:7px 16px;
+    border-radius:2px;
+    font-weight:500;
+  }
+  .nav .cta:hover{background:var(--ink)}
+  .lang-toggle{
+    display:flex;
+    border:1px solid var(--border);
+    border-radius:2px;
+    overflow:hidden;
+    margin-left:8px;
+  }
+  .lang-toggle button{
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    font-family:var(--mono);
+    font-size:11px;
+    padding:5px 9px;
+    color:var(--muted);
+    letter-spacing:.05em;
+    transition:all .15s;
+  }
+  .lang-toggle button.active{
+    background:var(--accent);
+    color:#fff;
+  }
+  .lang-toggle button:not(.active):hover{color:var(--ink)}
+
+  /* HERO */
+  .hero{
+    padding:88px 48px 72px;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,var(--bg) 0%,var(--paper) 100%);
+  }
+  .hero-label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--rust);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-label::before{
+    content:'';
+    width:24px;
+    height:1px;
+    background:var(--rust);
+  }
+  .hero-name{
+    font-family:var(--serif);
+    font-size:56px;
+    font-weight:300;
+    line-height:1.05;
+    color:var(--ink);
+    letter-spacing:-.025em;
+    margin-bottom:20px;
+    max-width:780px;
+  }
+  .hero-name em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--accent);
+  }
+  .hero-desc{
+    font-size:16px;
+    color:var(--ink2);
+    max-width:600px;
+    line-height:1.75;
+    margin-bottom:36px;
+  }
+  .hero-meta{
+    display:grid;
+    grid-template-columns:repeat(4,auto);
+    gap:0;
+    border-top:1px solid var(--border);
+    padding-top:24px;
+    max-width:780px;
+  }
+  .meta-item{
+    padding-right:28px;
+    border-right:1px solid var(--border);
+  }
+  .meta-item + .meta-item{padding-left:28px}
+  .meta-item:last-child{border-right:none;padding-right:0}
+  .meta-key{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  .meta-val{
+    font-size:13px;
+    color:var(--ink);
+    font-weight:500;
+  }
+
+  /* SECTION HEADER */
+  .section-head{
+    padding:40px 48px 16px;
+    display:flex;
+    align-items:baseline;
+    gap:20px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--rust);
+    letter-spacing:.1em;
+  }
+  .section-title{
+    font-family:var(--serif);
+    font-size:22px;
+    font-weight:400;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:var(--border);
+    margin-left:12px;
+  }
+  .section-sub{
+    padding:0 48px 24px;
+    font-size:14px;
+    color:var(--muted);
+    max-width:680px;
+  }
+
+  /* PROJECT */
+  .projects{padding:0 48px 24px}
+  .project-feature{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:16px;
+  }
+  .project-head{
+    padding:28px 32px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    border-bottom:1px solid var(--border);
+  }
+  .project-tags{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding:3px 10px;
+    border:1px solid var(--border);
+    border-radius:2px;
+  }
+  .tag.live{
+    color:var(--accent);
+    border-color:var(--accent);
+    background:#e8f0ec;
+  }
+  .tag.live::before{
+    content:'●';
+    margin-right:5px;
+    font-size:8px;
+  }
+  .project-title{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:400;
+    color:var(--ink);
+    letter-spacing:-.015em;
+    margin-bottom:8px;
+    line-height:1.2;
+  }
+  .project-sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:0;
+    font-style:italic;
+    font-family:var(--serif);
+  }
+  .project-actions{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:170px;
+  }
+  .btn-primary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-decoration:none;
+    padding:10px 16px;
+    background:var(--accent);
+    color:#fff;
+    font-size:13px;
+    font-weight:500;
+    border-radius:2px;
+    transition:background .15s;
+  }
+  .btn-primary:hover{background:var(--ink)}
+  .btn-primary .arrow{font-family:var(--mono);font-size:14px}
+  .btn-secondary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-decoration:none;
+    padding:9px 16px;
+    border:1px solid var(--border2);
+    color:var(--ink2);
+    font-size:13px;
+    border-radius:2px;
+    background:var(--paper);
+    transition:border-color .15s, color .15s;
+  }
+  .btn-secondary:hover{border-color:var(--ink);color:var(--ink)}
+  .btn-secondary .arrow{font-family:var(--mono);font-size:14px;color:var(--muted)}
+
+  .project-body{
+    padding:24px 32px;
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:40px;
+  }
+  .project-desc{
+    font-size:14.5px;
+    color:var(--ink2);
+    line-height:1.8;
+  }
+  .project-desc p + p{margin-top:12px}
+  .specs{
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:18px 20px;
+    align-self:start;
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    font-size:13px;
+    border-bottom:1px dashed var(--border);
+    gap:12px;
+  }
+  .spec-row:last-child{border-bottom:none}
+  .spec-key{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding-top:2px;
+    flex-shrink:0;
+  }
+  .spec-val{
+    color:var(--ink);
+    font-weight:500;
+    text-align:right;
+  }
+  .spec-val.accent{color:var(--accent)}
+  .spec-val.rust{color:var(--rust)}
+
+  /* PLACEHOLDER */
+  .placeholder{
+    background:transparent;
+    border:1px dashed var(--border2);
+    border-radius:3px;
+    padding:24px 32px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    margin-bottom:12px;
+  }
+  .placeholder-num{
+    font-family:var(--serif);
+    font-size:40px;
+    font-weight:300;
+    color:var(--border2);
+    font-style:italic;
+    min-width:60px;
+  }
+  .placeholder-content{flex:1}
+  .placeholder-title{
+    font-family:var(--serif);
+    font-size:16px;
+    color:var(--muted);
+    font-style:italic;
+    margin-bottom:2px;
+  }
+  .placeholder-text{
+    font-size:13px;
+    color:var(--muted2);
+  }
+
+  /* PUBLICATION */
+  .pub-card{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--ochre);
+    border-radius:3px;
+    padding:24px 32px;
+    margin:0 48px 24px;
+  }
+  .pub-meta{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ochre);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    margin-bottom:10px;
+  }
+  .pub-title{
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:500;
+    color:var(--ink);
+    line-height:1.35;
+    margin-bottom:8px;
+    max-width:720px;
+  }
+  .pub-journal{
+    font-size:13px;
+    color:var(--muted);
+    font-style:italic;
+    font-family:var(--serif);
+    margin-bottom:12px;
+  }
+  .pub-doi{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent);
+    text-decoration:none;
+  }
+  .pub-doi:hover{text-decoration:underline}
+
+  /* TIMELINE */
+  .timeline{
+    margin:0 48px 24px;
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:8px 0;
+  }
+  .exp-row{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:18px 32px;
+    border-bottom:1px solid var(--border);
+  }
+  .exp-row:last-child{border-bottom:none}
+  .exp-date{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.04em;
+    padding-top:3px;
+  }
+  .exp-date.current{color:var(--accent);font-weight:500}
+  .exp-role{
+    font-family:var(--serif);
+    font-size:15.5px;
+    font-weight:500;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .exp-org{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .exp-org span{color:var(--rust)}
+  .exp-desc{
+    font-size:13.5px;
+    color:var(--ink2);
+    line-height:1.65;
+  }
+
+  /* TOOLBOX */
+  .toolbox{
+    margin:0 48px 24px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:16px;
+  }
+  .tool-card{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:20px 22px;
+  }
+  .tool-label{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--rust);
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-bottom:10px;
+  }
+  .tool-list{
+    font-size:13px;
+    color:var(--ink2);
+    line-height:1.8;
+  }
+  .tool-list strong{color:var(--ink);font-weight:500}
+
+  /* ABOUT + CONTACT */
+  .bottom{
+    margin:0 48px 32px;
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:16px;
+  }
+  .about-card,.contact-card{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:28px 32px;
+  }
+  .card-label{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--rust);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    margin-bottom:14px;
+  }
+  .about-text{
+    font-size:14px;
+    color:var(--ink2);
+    line-height:1.85;
+  }
+  .about-text + .about-text{margin-top:12px}
+  .about-text strong{color:var(--ink);font-weight:500}
+  .quote{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:15px;
+    color:var(--accent);
+    margin-top:16px;
+    padding-left:14px;
+    border-left:2px solid var(--ochre);
+    line-height:1.55;
+  }
+  .contact-list{display:flex;flex-direction:column;gap:14px}
+  .contact-label{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:3px;
+  }
+  .contact-link{
+    font-size:13px;
+    color:var(--accent);
+    text-decoration:none;
+    word-break:break-word;
+  }
+  .contact-link:hover{text-decoration:underline}
+  .contact-text{
+    font-size:13px;
+    color:var(--ink);
+  }
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid var(--border);
+    padding:18px 48px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--bg2);
+  }
+  .footer-left{
+    font-size:12px;
+    color:var(--muted);
+  }
+  .footer-right{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px){
+    .topbar{padding:0 20px;flex-wrap:wrap;height:auto;min-height:56px;gap:12px;padding-top:10px;padding-bottom:10px}
+    .nav{gap:14px;flex-wrap:wrap}
+    .hero{padding:56px 20px 48px}
+    .hero-name{font-size:38px}
+    .hero-meta{grid-template-columns:1fr 1fr}
+    .meta-item{padding:12px 16px 12px 0;border-right:none;border-bottom:1px solid var(--border)}
+    .meta-item + .meta-item{padding-left:0}
+    .section-head{padding:32px 20px 12px;flex-wrap:wrap}
+    .section-sub{padding:0 20px 20px}
+    .projects{padding:0 20px 20px}
+    .project-head{flex-direction:column;padding:20px}
+    .project-body{grid-template-columns:1fr;padding:20px;gap:20px}
+    .project-actions{width:100%;min-width:0}
+    .pub-card,.timeline{margin:0 20px 20px}
+    .exp-row{grid-template-columns:1fr;padding:16px 20px;gap:6px}
+    .toolbox{margin:0 20px 20px;grid-template-columns:1fr}
+    .bottom{margin:0 20px 24px;grid-template-columns:1fr}
+    .about-card,.contact-card{padding:22px 20px}
+    footer{padding:16px 20px;flex-direction:column;gap:8px;text-align:center}
+  }
+</style>
+</head>
+<body class="en">
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div class="brand-text">João Gabriel Niquini Cordeiro <span>· Chemical Engineering</span></div>
+  </div>
+  <nav class="nav">
+    <a href="#projects"><span data-lang-en>Projects</span><span data-lang-pt>Projetos</span></a>
+    <a href="#publications"><span data-lang-en>Publications</span><span data-lang-pt>Publicações</span></a>
+    <a href="#experience"><span data-lang-en>Experience</span><span data-lang-pt>Experiência</span></a>
+    <a href="#contact" class="cta"><span data-lang-en>Get in touch</span><span data-lang-pt>Contato</span></a>
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('en',this)">EN</button>
+      <button onclick="setLang('pt',this)">PT</button>
+    </div>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="hero-label">
+    <span data-lang-en>Process modeling · Hydrometallurgy · Data engineering</span>
+    <span data-lang-pt>Modelagem de processos · Hidrometalurgia · Engenharia de dados</span>
+  </div>
+  <h1 class="hero-name">
+    <span data-lang-en>Computational tools for <em>mineral processing</em> and <em>water resources</em>.</span>
+    <span data-lang-pt>Ferramentas computacionais para <em>processamento mineral</em> e <em>recursos hídricos</em>.</span>
+  </h1>
+  <p class="hero-desc">
+    <span data-lang-en>Final-year Chemical Engineering student at UFMG. I build data-driven tools for hydrometallurgical separation, critical mineral recovery, and environmental monitoring — connecting laboratory experiments, geochemical modeling, and process automation.</span>
+    <span data-lang-pt>Graduando do 10º período em Engenharia Química na UFMG. Construo ferramentas baseadas em dados para separação hidrometalúrgica, recuperação de minerais críticos e monitoramento ambiental — conectando experimentos de laboratório, modelagem geoquímica e automação de processos.</span>
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-key"><span data-lang-en>Based in</span><span data-lang-pt>Localização</span></div>
+      <div class="meta-val">Belo Horizonte, BR</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-key"><span data-lang-en>Institution</span><span data-lang-pt>Instituição</span></div>
+      <div class="meta-val"><span data-lang-en>UFMG · 10th semester</span><span data-lang-pt>UFMG · 10º período</span></div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-key"><span data-lang-en>Currently</span><span data-lang-pt>Atualmente</span></div>
+      <div class="meta-val"><span data-lang-en>Data Mgmt · Water sector</span><span data-lang-pt>Data Mgmt · Setor hídrico</span></div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-key"><span data-lang-en>Focus areas</span><span data-lang-pt>Áreas de foco</span></div>
+      <div class="meta-val"><span data-lang-en>Hydromet · Critical minerals</span><span data-lang-pt>Hidromet · Minerais críticos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div class="section-head" id="projects">
+  <span class="section-num">01 / <span data-lang-en>Projects</span><span data-lang-pt>Projetos</span></span>
+  <span class="section-title"><span data-lang-en>Selected work</span><span data-lang-pt>Trabalhos selecionados</span></span>
+  <div class="section-line"></div>
+</div>
+<p class="section-sub">
+  <span data-lang-en>Engineering tools built around real metallurgical and environmental problems.</span>
+  <span data-lang-pt>Ferramentas de engenharia construídas em torno de problemas reais da metalurgia e do meio ambiente.</span>
+</p>
+
+<div class="projects">
+  <div class="project-feature">
+    <div class="project-head">
+      <div>
+        <div class="project-tags">
+          <span class="tag live">Live</span>
+          <span class="tag"><span data-lang-en>Hydrometallurgy</span><span data-lang-pt>Hidrometalurgia</span></span>
+          <span class="tag">PHREEQC</span>
+          <span class="tag">v0.4</span>
+        </div>
+        <h3 class="project-title">Hydromet Simulator</h3>
+        <p class="project-sub">
+          <span data-lang-en>Fractionated cascade precipitation simulator for hydrometallurgical brines</span>
+          <span data-lang-pt>Simulador de precipitação fracionada em cascata para salmouras hidrometalúrgicas</span>
+        </p>
+      </div>
+      <div class="project-actions">
+        <a href="https://hydrometsimulator-amqfxcargghuntqkh44wdh.streamlit.app/" target="_blank" rel="noopener" class="btn-primary">
+          <span><span data-lang-en>Open live app</span><span data-lang-pt>Abrir aplicação</span></span><span class="arrow">→</span>
+        </a>
+        <a href="https://github.com/lniquinil/hydromet_simulator" target="_blank" rel="noopener" class="btn-secondary">
+          <span><span data-lang-en>Source on GitHub</span><span data-lang-pt>Código no GitHub</span></span><span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-desc lang-block">
+        <div data-lang-en>
+          <p>An interactive simulator for selective metal recovery from acidic hydrometallurgical streams. The tool predicts how a target metal precipitates under controlled base injection — accounting for ionic strength, speciation, and competing reactions through a USGS PHREEQC backend.</p>
+          <p>Its core feature is a <strong style="color:var(--ink)">Smart Stop algorithm</strong> that halts the titration before secondary metals begin to co-precipitate, maximizing product purity. The v0.4 release adds a process optimization layer to suggest operating conditions.</p>
+        </div>
+        <div data-lang-pt>
+          <p>Um simulador interativo para recuperação seletiva de metais a partir de correntes hidrometalúrgicas ácidas. A ferramenta prevê como o metal-alvo precipita sob injeção controlada de base — considerando força iônica, especiação e reações competitivas através de um backend em PHREEQC (USGS).</p>
+          <p>O recurso central é um <strong style="color:var(--ink)">algoritmo Smart Stop</strong>, que interrompe a titulação antes que metais secundários comecem a co-precipitar, maximizando a pureza do produto. A versão v0.4 incorpora uma camada de otimização de processo para sugerir condições operacionais.</p>
+        </div>
+      </div>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">PHREEQC (USGS)</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Interface</span><span data-lang-pt>Interface</span></span><span class="spec-val">Streamlit</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Key feature</span><span data-lang-pt>Destaque</span></span><span class="spec-val accent">Smart Stop</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Layer</span><span data-lang-pt>Camada</span></span><span class="spec-val"><span data-lang-en>Process optimization</span><span data-lang-pt>Otimização</span></span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Application</span><span data-lang-pt>Aplicação</span></span><span class="spec-val rust"><span data-lang-en>Critical minerals</span><span data-lang-pt>Minerais críticos</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="placeholder">
+    <div class="placeholder-num">02</div>
+    <div class="placeholder-content">
+      <div class="placeholder-title"><span data-lang-en>Next project — in development</span><span data-lang-pt>Próximo projeto — em desenvolvimento</span></div>
+      <div class="placeholder-text"><span data-lang-en>A new computational tool focused on environmental monitoring or process data analysis.</span><span data-lang-pt>Uma nova ferramenta computacional voltada para monitoramento ambiental ou análise de dados de processo.</span></div>
+    </div>
+  </div>
+
+  <div class="placeholder">
+    <div class="placeholder-num">03</div>
+    <div class="placeholder-content">
+      <div class="placeholder-title"><span data-lang-en>Future project</span><span data-lang-pt>Projeto futuro</span></div>
+      <div class="placeholder-text"><span data-lang-en>Reserved for an upcoming research or consulting deliverable.</span><span data-lang-pt>Espaço reservado para uma futura entrega de pesquisa ou consultoria.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLICATIONS -->
+<div class="section-head" id="publications">
+  <span class="section-num">02 / <span data-lang-en>Publications</span><span data-lang-pt>Publicações</span></span>
+  <span class="section-title"><span data-lang-en>Peer-reviewed work</span><span data-lang-pt>Trabalhos revisados por pares</span></span>
+  <div class="section-line"></div>
+</div>
+
+<div class="pub-card">
+  <div class="pub-meta"><span data-lang-en>Journal article · 2025</span><span data-lang-pt>Artigo científico · 2025</span></div>
+  <div class="pub-title">Machine Learning no processamento do nióbio: aplicação da regressão Random Forest para análise de dados experimentais</div>
+  <div class="pub-journal">Tecnologia em Metalurgia, Materiais e Mineração</div>
+  <a href="https://doi.org/10.4322/2176-1523.20253205" target="_blank" rel="noopener" class="pub-doi">DOI: 10.4322/2176-1523.20253205 ↗</a>
+</div>
+
+<!-- TOOLBOX -->
+<div class="section-head">
+  <span class="section-num">03 / <span data-lang-en>Toolbox</span><span data-lang-pt>Ferramentas</span></span>
+  <span class="section-title"><span data-lang-en>Skills & methods</span><span data-lang-pt>Habilidades e métodos</span></span>
+  <div class="section-line"></div>
+</div>
+
+<div class="toolbox">
+  <div class="tool-card">
+    <div class="tool-label"><span data-lang-en>Programming</span><span data-lang-pt>Programação</span></div>
+    <div class="tool-list">
+      <span data-lang-en><strong>Python</strong> (Pandas, automation)<br><strong>R</strong> · <strong>SQL</strong><br>Data modeling & analysis</span>
+      <span data-lang-pt><strong>Python</strong> (Pandas, automação)<br><strong>R</strong> · <strong>SQL</strong><br>Modelagem e análise de dados</span>
+    </div>
+  </div>
+  <div class="tool-card">
+    <div class="tool-label"><span data-lang-en>Engineering & data</span><span data-lang-pt>Engenharia e dados</span></div>
+    <div class="tool-list">
+      <span data-lang-en><strong>PHREEQC</strong> · <strong>Streamlit</strong><br><strong>Power BI</strong> · Power Query<br>HGA · Fielder · Report Builder</span>
+      <span data-lang-pt><strong>PHREEQC</strong> · <strong>Streamlit</strong><br><strong>Power BI</strong> · Power Query<br>HGA · Fielder · Report Builder</span>
+    </div>
+  </div>
+  <div class="tool-card">
+    <div class="tool-label"><span data-lang-en>Domains</span><span data-lang-pt>Domínios</span></div>
+    <div class="tool-list">
+      <span data-lang-en><strong>Hydrometallurgy</strong><br>Rare earth recovery<br>Water resources monitoring</span>
+      <span data-lang-pt><strong>Hidrometalurgia</strong><br>Recuperação de terras raras<br>Monitoramento hídrico</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section-head" id="experience">
+  <span class="section-num">04 / <span data-lang-en>Experience</span><span data-lang-pt>Experiência</span></span>
+  <span class="section-title"><span data-lang-en>Career path</span><span data-lang-pt>Trajetória</span></span>
+  <div class="section-line"></div>
+</div>
+
+<div class="timeline">
+  <div class="exp-row">
+    <div class="exp-date current"><span data-lang-en>2025 — Present</span><span data-lang-pt>2025 — Atual</span></div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Data Management Intern</span><span data-lang-pt>Estagiário de Data Management</span></div>
+      <div class="exp-org"><span>Water Services and Technologies</span> · Belo Horizonte</div>
+      <div class="exp-desc">
+        <span data-lang-en>Automating hydrological data compilation and treatment through Python and Power Query. Building interactive Power BI dashboards for client decision-making, and structuring digital field forms with Fielder and Report Builder. Running database consistency checks with HGA together with Python and SQL.</span>
+        <span data-lang-pt>Automação da compilação e tratamento de dados hidrológicos via Python e Power Query. Desenvolvimento de dashboards interativos em Power BI para suporte à decisão de clientes, e estruturação de formulários digitais de campo via Fielder e Report Builder. Verificação de consistência de bancos de dados utilizando HGA em conjunto com Python e SQL.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">2024 — 2025</div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Research Assistant — Rare Earth Recovery</span><span data-lang-pt>Assistente de Pesquisa — Terras Raras</span></div>
+      <div class="exp-org"><span>CDTN/CNEN</span> · Centro de Desenvolvimento de Tecnologia Nuclear</div>
+      <div class="exp-desc">
+        <span data-lang-en>Research on rare earth element recovery from acidic mining residue. Ran precipitation/elution experiments, surveyed scientific literature, and coordinated group meetings and workflow.</span>
+        <span data-lang-pt>Pesquisa voltada à recuperação de terras raras a partir de resíduo ácido da mineração. Execução de experimentos de precipitação/eluição, pesquisa de material científico e coordenação de reuniões e fluxo de trabalho do grupo.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">2024</div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Brewery Intern</span><span data-lang-pt>Estagiário de Cervejaria</span></div>
+      <div class="exp-org"><span>Hofbräuhaus Belo Horizonte</span></div>
+      <div class="exp-desc">
+        <span data-lang-en>Production support across malt preparation and brewing operations. Owned quality control, inventory tracking, and production data logging.</span>
+        <span data-lang-pt>Suporte à produção no preparo do malte e demais etapas da cervejaria. Responsável pelo controle de qualidade, gestão de estoque e registro de dados de produção.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">2023 — 2024</div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Research Assistant — Machine Learning in Mining</span><span data-lang-pt>Assistente de Pesquisa — Machine Learning na Mineração</span></div>
+      <div class="exp-org"><span>Department of Mining Engineering, UFMG</span></div>
+      <div class="exp-desc">
+        <span data-lang-en>Undergraduate research fellow working on Design of Experiments, data analysis, and machine learning — applying Random Forest regression to experimental data from mineral processing. Resulted in a peer-reviewed publication.</span>
+        <span data-lang-pt>Bolsista de Iniciação Científica no Departamento de Engenharia de Minas, dedicado a Planejamento de Experimentos, Análise de Dados e Machine Learning — aplicando regressão Random Forest a dados experimentais de processamento mineral. Resultou em publicação revisada por pares.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">2022 — 2023</div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Research Assistant — Organic Chemistry</span><span data-lang-pt>Assistente de Pesquisa — Química Orgânica</span></div>
+      <div class="exp-org"><span>Department of Chemistry, UFMG</span></div>
+      <div class="exp-desc">
+        <span data-lang-en>Synthesis of quinoid compounds for prospective medical applications. Weekly experimental reporting, reagent and equipment inventory management.</span>
+        <span data-lang-pt>Síntese de compostos quinoidais com perspectiva de aplicação médica. Relatórios experimentais semanais, gestão de reagentes e equipamentos.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT + CONTACT -->
+<div class="section-head" id="contact">
+  <span class="section-num">05 / <span data-lang-en>Contact</span><span data-lang-pt>Contato</span></span>
+  <span class="section-title"><span data-lang-en>About & get in touch</span><span data-lang-pt>Sobre e contato</span></span>
+  <div class="section-line"></div>
+</div>
+
+<div class="bottom">
+  <div class="about-card lang-block">
+    <div class="card-label"><span data-lang-en>About</span><span data-lang-pt>Sobre</span></div>
+    <div data-lang-en>
+      <p class="about-text">My work sits at the intersection of <strong>chemical engineering, mineral processing, and computational methods</strong>. I've worked on rare earth recovery from acidic residues at CDTN, applied Random Forest models to niobium processing data with the UFMG Mining Engineering department, and currently automate hydrological data pipelines for environmental clients.</p>
+      <p class="about-text">I'm interested in process problems where modeling and operational data inform each other — particularly in <strong>data-driven modeling for separation processes, critical mineral recovery, and circular economy</strong>.</p>
+      <div class="quote">"Engineering decisions become better when models, experiments, and operational data inform each other."</div>
+    </div>
+    <div data-lang-pt>
+      <p class="about-text">Meu trabalho está na interseção entre <strong>engenharia química, processamento mineral e métodos computacionais</strong>. Atuei na recuperação de terras raras a partir de resíduos ácidos no CDTN, apliquei modelos Random Forest a dados de processamento de nióbio com o Departamento de Engenharia de Minas da UFMG, e atualmente automatizo pipelines de dados hidrológicos para clientes do setor ambiental.</p>
+      <p class="about-text">Me interesso por problemas de processo em que modelagem e dados operacionais se alimentam mutuamente — em especial em <strong>modelagem baseada em dados para processos de separação, recuperação de minerais críticos e economia circular</strong>.</p>
+      <div class="quote">"As decisões de engenharia ficam melhores quando modelos, experimentos e dados operacionais conversam entre si."</div>
+    </div>
+  </div>
+  <div class="contact-card">
+    <div class="card-label"><span data-lang-en>Get in touch</span><span data-lang-pt>Entre em contato</span></div>
+    <div class="contact-list">
+      <div>
+        <div class="contact-label">Email</div>
+        <a href="mailto:jgncordeiroufmg@gmail.com" class="contact-link">jgncordeiroufmg@gmail.com</a>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/joão-gabriel-niquini-cordeiro-88046695abc" target="_blank" rel="noopener" class="contact-link">linkedin.com/in/joão-gabriel-niquini-cordeiro</a>
+      </div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <a href="https://github.com/lniquinil" target="_blank" rel="noopener" class="contact-link">github.com/lniquinil</a>
+      </div>
+      <div>
+        <div class="contact-label"><span data-lang-en>Languages</span><span data-lang-pt>Idiomas</span></div>
+        <div class="contact-text"><span data-lang-en>English (C1) · Portuguese (native) · Japanese (intermediate) · Spanish (basic)</span><span data-lang-pt>Português (nativo) · Inglês (C1) · Japonês (intermediário) · Espanhol (básico)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">© 2025 João Gabriel Niquini Cordeiro · Chemical Engineering, UFMG</div>
+  <div class="footer-right">Belo Horizonte, BR</div>
+</footer>
+
+<script>
+function setLang(lang, btn){
+  document.body.className = lang;
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  try { localStorage.setItem('preferredLang', lang); } catch(e) {}
+}
+
+// Restore language preference on load
+try {
+  const saved = localStorage.getItem('preferredLang');
+  if (saved === 'pt') {
+    document.body.className = 'pt';
+    const buttons = document.querySelectorAll('.lang-toggle button');
+    buttons[0].classList.remove('active');
+    buttons[1].classList.add('active');
+  }
+} catch(e) {}
+</script>
+
+</body>
+</html>
