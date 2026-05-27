@@ -598,6 +598,27 @@
     color:var(--muted);
   }
 
+  /* CV DOWNLOAD */
+  .cv-download{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:28px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:500;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:8px 16px;
+    border-radius:2px;
+    transition:background .15s, color .15s;
+  }
+  .cv-download:hover{background:var(--accent);color:#fff}
+  .cv-download-icon{
+    font-family:var(--mono);
+    font-size:14px;
+  }
+
   /* RESPONSIVE */
   @media (max-width: 900px){
     .topbar{padding:0 20px;flex-wrap:wrap;height:auto;min-height:56px;gap:12px;padding-top:10px;padding-bottom:10px}
@@ -654,6 +675,10 @@
     <span data-lang-en>Final-year Chemical Engineering student at UFMG. I build data-driven tools for hydrometallurgical separation, critical mineral recovery, and environmental monitoring — connecting laboratory experiments, geochemical modeling, and process automation.</span>
     <span data-lang-pt>Graduando do 10º período em Engenharia Química na UFMG. Construo ferramentas baseadas em dados para separação hidrometalúrgica, recuperação de minerais críticos e monitoramento ambiental — conectando experimentos de laboratório, modelagem geoquímica e automação de processos.</span>
   </p>
+  <a href="cv_joaogabriel_en.pdf" download class="cv-download" id="cv-link">
+    <span class="cv-download-icon">↓</span>
+    <span data-lang-en>Download CV</span><span data-lang-pt>Baixar CV</span>
+  </a>
   <div class="hero-meta">
     <div class="meta-item">
       <div class="meta-key"><span data-lang-en>Based in</span><span data-lang-pt>Localização</span></div>
@@ -912,10 +937,17 @@
 </footer>
 
 <script>
+const cvFiles = {
+  en: 'cv_joaogabriel_en.pdf',
+  pt: 'cv_joaogabriel_pt.pdf'
+};
+
 function setLang(lang, btn){
   document.body.className = lang;
   document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  document.getElementById('cv-link').href = cvFiles[lang];
+  document.getElementById('cv-link').setAttribute('download', cvFiles[lang]);
   try { localStorage.setItem('preferredLang', lang); } catch(e) {}
 }
 
@@ -927,6 +959,8 @@ try {
     const buttons = document.querySelectorAll('.lang-toggle button');
     buttons[0].classList.remove('active');
     buttons[1].classList.add('active');
+    document.getElementById('cv-link').href = cvFiles['pt'];
+    document.getElementById('cv-link').setAttribute('download', cvFiles['pt']);
   }
 } catch(e) {}
 </script>
