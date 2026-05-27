@@ -598,6 +598,35 @@
     color:var(--muted);
   }
 
+  /* RESEARCH INTERESTS */
+  .interests-grid{
+    margin:0 48px 24px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .interest-card{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-top:2px solid var(--ochre);
+    border-radius:3px;
+    padding:24px 24px 28px;
+  }
+  .interest-num{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ochre);
+    letter-spacing:.12em;
+    margin-bottom:14px;
+  }
+  .interest-body{
+    font-family:var(--serif);
+    font-size:15px;
+    font-style:italic;
+    color:var(--ink);
+    line-height:1.6;
+  }
+
   /* CV DOWNLOAD */
   .cv-download{
     display:inline-flex;
@@ -637,6 +666,7 @@
     .pub-card,.timeline{margin:0 20px 20px}
     .exp-row{grid-template-columns:1fr;padding:16px 20px;gap:6px}
     .toolbox{margin:0 20px 20px;grid-template-columns:1fr}
+    .interests-grid{margin:0 20px 20px;grid-template-columns:1fr}
     .bottom{margin:0 20px 24px;grid-template-columns:1fr}
     .about-card,.contact-card{padding:22px 20px}
     footer{padding:16px 20px;flex-direction:column;gap:8px;text-align:center}
@@ -887,9 +917,40 @@
   </div>
 </div>
 
+<!-- RESEARCH INTERESTS -->
+<div class="section-head" id="interests">
+  <span class="section-num">05 / <span data-lang-en>Research Interests</span><span data-lang-pt>Interesses de Pesquisa</span></span>
+  <span class="section-title"><span data-lang-en>Open questions</span><span data-lang-pt>Questões em aberto</span></span>
+  <div class="section-line"></div>
+</div>
+
+<div class="interests-grid">
+  <div class="interest-card">
+    <div class="interest-num">01</div>
+    <div class="interest-body lang-block">
+      <div data-lang-en>How can ML models bridge the gap between laboratory-scale hydrometallurgical data and real industrial process control?</div>
+      <div data-lang-pt>Como modelos de ML podem conectar dados hidrometalúrgicos em escala laboratorial ao controle real de processos industriais?</div>
+    </div>
+  </div>
+  <div class="interest-card">
+    <div class="interest-num">02</div>
+    <div class="interest-body lang-block">
+      <div data-lang-en>What process engineering and data infrastructure does the mining industry need to treat its waste streams as critical mineral feedstocks?</div>
+      <div data-lang-pt>Que infraestrutura de engenharia de processos e dados a indústria mineradora precisa para tratar seus rejeitos como matéria-prima de minerais críticos?</div>
+    </div>
+  </div>
+  <div class="interest-card">
+    <div class="interest-num">03</div>
+    <div class="interest-body lang-block">
+      <div data-lang-en>Where do geochemical modeling and machine learning complement each other — and where does one fall short without the other?</div>
+      <div data-lang-pt>Onde a modelagem geoquímica e o machine learning se complementam — e onde cada um falha sem o outro?</div>
+    </div>
+  </div>
+</div>
+
 <!-- ABOUT + CONTACT -->
 <div class="section-head" id="contact">
-  <span class="section-num">05 / <span data-lang-en>Contact</span><span data-lang-pt>Contato</span></span>
+  <span class="section-num">06 / <span data-lang-en>Contact</span><span data-lang-pt>Contato</span></span>
   <span class="section-title"><span data-lang-en>About & get in touch</span><span data-lang-pt>Sobre e contato</span></span>
   <div class="section-line"></div>
 </div>
