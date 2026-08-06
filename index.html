@@ -598,6 +598,34 @@
     color:var(--muted);
   }
 
+  /* FEATURES BAR */
+  .features{
+    border-top:1px solid var(--border);
+    margin:0 32px;
+    padding:16px 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+  }
+  .feat{
+    padding:0 20px;
+    border-right:1px solid var(--border);
+  }
+  .feat:first-child{padding-left:0}
+  .feat:last-child{border-right:none}
+  .feat-key{
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-bottom:4px;
+  }
+  .feat-val{
+    font-size:12px;
+    color:var(--ink2);
+  }
+
   /* RESEARCH INTERESTS */
   .interests-grid{
     margin:0 48px 24px;
@@ -786,11 +814,62 @@
     </div>
   </div>
 
-  <div class="placeholder">
-    <div class="placeholder-num">02</div>
-    <div class="placeholder-content">
-      <div class="placeholder-title"><span data-lang-en>Next project — in development</span><span data-lang-pt>Próximo projeto — em desenvolvimento</span></div>
-      <div class="placeholder-text"><span data-lang-en>A new computational tool focused on environmental monitoring or process data analysis.</span><span data-lang-pt>Uma nova ferramenta computacional voltada para monitoramento ambiental ou análise de dados de processo.</span></div>
+  <div class="project-feature">
+    <div class="project-head">
+      <div>
+        <div class="project-tags">
+          <span class="tag live">Live</span>
+          <span class="tag"><span data-lang-en>Environmental</span><span data-lang-pt>Ambiental</span></span>
+          <span class="tag"><span data-lang-en>Water Resources</span><span data-lang-pt>Recursos Hídricos</span></span>
+          <span class="tag">Random Forest</span>
+        </div>
+        <h3 class="project-title"><span data-lang-en>Rio das Velhas × Mining Impact</span><span data-lang-pt>Rio das Velhas × Impacto da Mineração</span></h3>
+        <p class="project-sub">
+          <span data-lang-en>18 years of water quality data crossed with mining concession records in the Quadrilátero Ferrífero</span>
+          <span data-lang-pt>18 anos de dados de qualidade da água cruzados com concessões minerárias no Quadrilátero Ferrífero</span>
+        </p>
+      </div>
+      <div class="project-actions">
+        <a href="https://velhas-mining-impact-ogew2hj2hfjtymp9sqsr8f.streamlit.app" target="_blank" rel="noopener" class="btn-primary">
+          <span><span data-lang-en>Open live app</span><span data-lang-pt>Abrir aplicação</span></span><span class="arrow">→</span>
+        </a>
+        <a href="https://github.com/lniquinil/velhas-mining-impact" target="_blank" rel="noopener" class="btn-secondary">
+          <span><span data-lang-en>Source on GitHub</span><span data-lang-pt>Código no GitHub</span></span><span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-desc lang-block">
+        <div data-lang-en>
+          <p>An analysis of how iron ore mining in the Quadrilátero Ferrífero affects water quality across the Rio das Velhas watershed. The project crosses 18 years of quarterly monitoring data from IGAM (146 stations, 2007–2025) with ~60,000 mining concession polygons from ANM/SIGMINE.</p>
+          <p>Mn and Fe concentrations are <strong style="color:var(--ink)">2–3× higher near mining clusters</strong>. A Random Forest model (R² = 0.35) outperforms linear regression by 4×, capturing non-linear interaction effects between spatial pressure metrics and seasonal patterns.</p>
+        </div>
+        <div data-lang-pt>
+          <p>Uma análise de como a mineração de ferro no Quadrilátero Ferrífero afeta a qualidade da água na bacia do Rio das Velhas. O projeto cruza 18 anos de monitoramento trimestral do IGAM (146 estações, 2007–2025) com ~60.000 polígonos de concessão minerária da ANM/SIGMINE.</p>
+          <p>Concentrações de Mn e Fe são <strong style="color:var(--ink)">2–3× mais altas próximo a clusters de mineração</strong>. Um modelo Random Forest (R² = 0,35) supera a regressão linear em 4×, capturando efeitos de interação não-lineares entre métricas de pressão espacial e sazonalidade.</p>
+        </div>
+      </div>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Data</span><span data-lang-pt>Dados</span></span><span class="spec-val">IGAM · ANM/SIGMINE</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Period</span><span data-lang-pt>Período</span></span><span class="spec-val">2007 — 2025</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Stations</span><span data-lang-pt>Estações</span></span><span class="spec-val">146</span></div>
+        <div class="spec-row"><span class="spec-key">Model</span><span class="spec-val accent">Random Forest</span></div>
+        <div class="spec-row"><span class="spec-key">R²</span><span class="spec-val rust">0.35 vs 0.08 (OLS)</span></div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>Stack</span><span data-lang-pt>Stack</span></div>
+        <div class="feat-val">Python · GeoPandas · Scikit-learn · PyDeck · Plotly · Streamlit</div>
+      </div>
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>Key finding</span><span data-lang-pt>Achado principal</span></div>
+        <div class="feat-val"><strong style="color:var(--accent)">50 km buffer</strong> <span data-lang-en>is strongest predictor (27.6% feature importance)</span><span data-lang-pt>é o preditor mais forte (27,6% de importância)</span></div>
+      </div>
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>Interface</span><span data-lang-pt>Interface</span></div>
+        <div class="feat-val"><span data-lang-en>4 pages · EN/PT · Interactive map + model</span><span data-lang-pt>4 páginas · EN/PT · Mapa interativo + modelo</span></div>
+      </div>
     </div>
   </div>
 
