@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>João Gabriel Niquini Cordeiro — Chemical Engineer</title>
-<meta name="description" content="João Gabriel Niquini Cordeiro — Chemical Engineering student at UFMG. Computational tools for mineral processing and water resources.">
+<meta name="description" content="João Gabriel Niquini Cordeiro — Chemical Engineer (UFMG) and environmental data analyst. Computational tools for mineral processing and water resources.">
 <meta name="author" content="João Gabriel Niquini Cordeiro">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -776,12 +776,12 @@
           <span class="tag live">Live</span>
           <span class="tag"><span data-lang-en>Hydrometallurgy</span><span data-lang-pt>Hidrometalurgia</span></span>
           <span class="tag">PHREEQC</span>
-          <span class="tag">v0.4</span>
+          <span class="tag"><span data-lang-en>Process optimization</span><span data-lang-pt>Otimização de processo</span></span>
         </div>
         <h3 class="project-title">Hydromet Simulator</h3>
         <p class="project-sub">
-          <span data-lang-en>Fractionated cascade precipitation simulator for hydrometallurgical brines</span>
-          <span data-lang-pt>Simulador de precipitação fracionada em cascata para salmouras hidrometalúrgicas</span>
+          <span data-lang-en>How much NaOH can you add to a mining brine before you start losing the metal you want to keep?</span>
+          <span data-lang-pt>Quanta soda cáustica dá para adicionar a uma salmoura de mineração antes de começar a perder o metal que se quer manter?</span>
         </p>
       </div>
       <div class="project-actions">
@@ -796,20 +796,34 @@
     <div class="project-body">
       <div class="project-desc lang-block">
         <div data-lang-en>
-          <p>An interactive simulator for selective metal recovery from acidic hydrometallurgical streams. The tool predicts how a target metal precipitates under controlled base injection — accounting for ionic strength, speciation, and competing reactions through a USGS PHREEQC backend.</p>
-          <p>Its core feature is a <strong style="color:var(--ink)">Smart Stop algorithm</strong> that halts the titration before secondary metals begin to co-precipitate, maximizing product purity. The v0.4 release adds a process optimization layer to suggest operating conditions.</p>
+          <p>A web app that models step-by-step precipitation of metals from brines and acid mine water. It adds NaOH in small doses, calculates the chemistry with PHREEQC (USGS), and stops just before the protected metal starts to precipitate.</p>
+          <p><strong style="color:var(--ink)">Smart Stop</strong> ends dosing when the loss of the protected metal reaches a set limit (1% by default). A NaOH optimizer finds the dose that removes the most impurities within that limit. It simulates a single tank or a cascade, with a mass balance per stage and overall, plus sensitivity analysis and NaOH cost per hour, per kg of metal and per tonne of ore.</p>
         </div>
         <div data-lang-pt>
-          <p>Um simulador interativo para recuperação seletiva de metais a partir de correntes hidrometalúrgicas ácidas. A ferramenta prevê como o metal-alvo precipita sob injeção controlada de base — considerando força iônica, especiação e reações competitivas através de um backend em PHREEQC (USGS).</p>
-          <p>O recurso central é um <strong style="color:var(--ink)">algoritmo Smart Stop</strong>, que interrompe a titulação antes que metais secundários comecem a co-precipitar, maximizando a pureza do produto. A versão v0.4 incorpora uma camada de otimização de processo para sugerir condições operacionais.</p>
+          <p>Um app web que modela a precipitação de metais, passo a passo, em salmouras e águas ácidas de mina. Ele adiciona NaOH em pequenas doses, calcula a química com o PHREEQC (USGS) e para logo antes de o metal protegido começar a precipitar.</p>
+          <p>O <strong style="color:var(--ink)">Smart Stop</strong> encerra a dosagem quando a perda do metal protegido atinge um limite definido (1% por padrão). Um otimizador de NaOH encontra a dose que remove mais impurezas dentro desse limite. O app simula um tanque ou uma cascata, com balanço de massa por estágio e global, além de análise de sensibilidade e custo de NaOH por hora, por kg de metal e por tonelada de minério.</p>
         </div>
       </div>
       <div class="specs">
         <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">PHREEQC (USGS)</span></div>
         <div class="spec-row"><span class="spec-key"><span data-lang-en>Interface</span><span data-lang-pt>Interface</span></span><span class="spec-val">Streamlit</span></div>
         <div class="spec-row"><span class="spec-key"><span data-lang-en>Key feature</span><span data-lang-pt>Destaque</span></span><span class="spec-val accent">Smart Stop</span></div>
-        <div class="spec-row"><span class="spec-key"><span data-lang-en>Layer</span><span data-lang-pt>Camada</span></span><span class="spec-val"><span data-lang-en>Process optimization</span><span data-lang-pt>Otimização</span></span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Tests</span><span data-lang-pt>Testes</span></span><span class="spec-val">297 <span data-lang-en>automated</span><span data-lang-pt>automatizados</span></span></div>
         <div class="spec-row"><span class="spec-key"><span data-lang-en>Application</span><span data-lang-pt>Aplicação</span></span><span class="spec-val rust"><span data-lang-en>Critical minerals</span><span data-lang-pt>Minerais críticos</span></span></div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>Checked</span><span data-lang-pt>Verificação</span></div>
+        <div class="feat-val"><span data-lang-en>Optimizer matched a brute-force search in 40 test cases (checks the search, not the chemistry). Fe, Al and Mg compared with published data, plus one field case.</span><span data-lang-pt>O otimizador coincidiu com uma busca exaustiva em 40 casos de teste (valida a busca, não a química). Fe, Al e Mg comparados com dados publicados, mais um caso de campo.</span></div>
+      </div>
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>What I learned</span><span data-lang-pt>O que aprendi</span></div>
+        <div class="feat-val"><span data-lang-en>The default database keeps far too much Fe and Al dissolved in acid water (at pH 3.0, 19 to 800 times above measurements); the alternative options were closer.</span><span data-lang-pt>O banco de dados padrão mantém Fe e Al dissolvidos demais em água ácida (em pH 3,0, de 19 a 800 vezes acima das medições); as opções alternativas ficaram mais próximas.</span></div>
+      </div>
+      <div class="feat">
+        <div class="feat-key"><span data-lang-en>Limitations</span><span data-lang-pt>Limitações</span></div>
+        <div class="feat-val"><span data-lang-en>Compared with published data, not a validated model. Mn, Zn, Cu and rare earths not compared with measurements. Equilibrium only; precipitated solids do not redissolve.</span><span data-lang-pt>Comparado com dados publicados, não é um modelo validado. Mn, Zn, Cu e terras raras não foram comparados com medições. Apenas equilíbrio; sólidos precipitados não se redissolvem.</span></div>
       </div>
     </div>
   </div>
@@ -821,12 +835,12 @@
           <span class="tag live">Live</span>
           <span class="tag"><span data-lang-en>Environmental</span><span data-lang-pt>Ambiental</span></span>
           <span class="tag"><span data-lang-en>Water Resources</span><span data-lang-pt>Recursos Hídricos</span></span>
-          <span class="tag">Random Forest</span>
+          <span class="tag"><span data-lang-en>Spatial Analysis</span><span data-lang-pt>Análise Espacial</span></span>
         </div>
         <h3 class="project-title"><span data-lang-en>Rio das Velhas × Mining Impact</span><span data-lang-pt>Rio das Velhas × Impacto da Mineração</span></h3>
         <p class="project-sub">
-          <span data-lang-en>18 years of water quality data crossed with mining concession records in the Quadrilátero Ferrífero</span>
-          <span data-lang-pt>18 anos de dados de qualidade da água cruzados com concessões minerárias no Quadrilátero Ferrífero</span>
+          <span data-lang-en>Is river water different where there is more mining? Water quality samples crossed with mining concessions in Minas Gerais</span>
+          <span data-lang-pt>A água do rio é diferente onde há mais mineração? Amostras de qualidade da água cruzadas com concessões minerárias em Minas Gerais</span>
         </p>
       </div>
       <div class="project-actions">
@@ -841,20 +855,20 @@
     <div class="project-body">
       <div class="project-desc lang-block">
         <div data-lang-en>
-          <p>An analysis of how iron ore mining in the Quadrilátero Ferrífero affects water quality across the Rio das Velhas watershed. The project crosses 18 years of quarterly monitoring data from IGAM (146 stations, 2007–2025) with ~60,000 mining concession polygons from ANM/SIGMINE.</p>
-          <p>Mn and Fe concentrations are <strong style="color:var(--ink)">2–3× higher near mining clusters</strong>. A Random Forest model (R² = 0.35) outperforms linear regression by 4×, capturing non-linear interaction effects between spatial pressure metrics and seasonal patterns.</p>
+          <p>I combined 11,700 water samples (1997–2025) from IGAM with 49,045 mining processes from ANM/SIGMINE in Minas Gerais, counting the mining concessions within 10, 25 and 50 km of each monitoring station.</p>
+          <p>Manganese is <strong style="color:var(--ink)">about 1.5× higher at stations with the most mining concessions nearby</strong> (median 0.158 vs 0.104 mg/L), but the link is weak (Spearman 0.22–0.31). Mining and month alone cannot predict it at new stations: R² is 0.00 for Random Forest and 0.02 for linear regression, validated by holding out whole stations. Association is not causation: the region's rocks are naturally rich in iron and manganese.</p>
         </div>
         <div data-lang-pt>
-          <p>Uma análise de como a mineração de ferro no Quadrilátero Ferrífero afeta a qualidade da água na bacia do Rio das Velhas. O projeto cruza 18 anos de monitoramento trimestral do IGAM (146 estações, 2007–2025) com ~60.000 polígonos de concessão minerária da ANM/SIGMINE.</p>
-          <p>Concentrações de Mn e Fe são <strong style="color:var(--ink)">2–3× mais altas próximo a clusters de mineração</strong>. Um modelo Random Forest (R² = 0,35) supera a regressão linear em 4×, capturando efeitos de interação não-lineares entre métricas de pressão espacial e sazonalidade.</p>
+          <p>Cruzei 11.700 amostras de água (1997–2025) do IGAM com 49.045 processos minerários da ANM/SIGMINE em Minas Gerais, contando as concessões de lavra em raios de 10, 25 e 50 km de cada estação de monitoramento.</p>
+          <p>O manganês é <strong style="color:var(--ink)">cerca de 1,5 vez maior nas estações com mais concessões em volta</strong> (mediana de 0,158 contra 0,104 mg/L), mas a relação é fraca (Spearman de 0,22 a 0,31). Mineração e mês sozinhos não o preveem em estações novas: o R² é 0,00 no Random Forest e 0,02 no linear, com validação que deixa estações inteiras de fora. Associação não é causa: as rochas da região já são ricas em ferro e manganês.</p>
         </div>
       </div>
       <div class="specs">
         <div class="spec-row"><span class="spec-key"><span data-lang-en>Data</span><span data-lang-pt>Dados</span></span><span class="spec-val">IGAM · ANM/SIGMINE</span></div>
-        <div class="spec-row"><span class="spec-key"><span data-lang-en>Period</span><span data-lang-pt>Período</span></span><span class="spec-val">2007 — 2025</span></div>
-        <div class="spec-row"><span class="spec-key"><span data-lang-en>Stations</span><span data-lang-pt>Estações</span></span><span class="spec-val">146</span></div>
-        <div class="spec-row"><span class="spec-key">Model</span><span class="spec-val accent">Random Forest</span></div>
-        <div class="spec-row"><span class="spec-key">R²</span><span class="spec-val rust">0.35 vs 0.08 (OLS)</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Period</span><span data-lang-pt>Período</span></span><span class="spec-val">1997 — 2025</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Stations</span><span data-lang-pt>Estações</span></span><span class="spec-val">156</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Samples</span><span data-lang-pt>Amostras</span></span><span class="spec-val accent">11,700</span></div>
+        <div class="spec-row"><span class="spec-key"><span data-lang-en>Mn, high vs low mining</span><span data-lang-pt>Mn, mais vs menos mineração</span></span><span class="spec-val rust">0.158 vs 0.104 mg/L</span></div>
       </div>
     </div>
     <div class="features">
@@ -864,7 +878,7 @@
       </div>
       <div class="feat">
         <div class="feat-key"><span data-lang-en>Key finding</span><span data-lang-pt>Achado principal</span></div>
-        <div class="feat-val"><strong style="color:var(--accent)">50 km buffer</strong> <span data-lang-en>is strongest predictor (27.6% feature importance)</span><span data-lang-pt>é o preditor mais forte (27,6% de importância)</span></div>
+        <div class="feat-val"><strong style="color:var(--accent)"><span data-lang-en>Weak link, no prediction</span><span data-lang-pt>Relação fraca, sem predição</span></strong> <span data-lang-en>— Mn ~1.5× higher, but station-held-out R² ≈ 0</span><span data-lang-pt>— Mn ~1,5× maior, mas R² em estações novas ≈ 0</span></div>
       </div>
       <div class="feat">
         <div class="feat-key"><span data-lang-en>Interface</span><span data-lang-pt>Interface</span></div>
@@ -936,13 +950,25 @@
 
 <div class="timeline">
   <div class="exp-row">
-    <div class="exp-date current"><span data-lang-en>Jun 2025 — Present</span><span data-lang-pt>Jun 2025 — Atual</span></div>
+    <div class="exp-date current"><span data-lang-en>Jun 2026 — Present</span><span data-lang-pt>Jun 2026 — Atual</span></div>
     <div>
       <div class="exp-role"><span data-lang-en>Environmental Data Management Analyst</span><span data-lang-pt>Analista de Dados de Gerenciamento Ambiental</span></div>
       <div class="exp-org"><span>Water Services and Technologies</span> · Belo Horizonte</div>
       <div class="exp-desc">
-        <span data-lang-en>Automating hydrological data compilation and treatment through Python and Power Query. Building interactive Power BI dashboards for client decision-making, and structuring digital field forms with Fielder and Report Builder. Running database consistency checks with HGA together with Python and SQL.</span>
-        <span data-lang-pt>Automação da compilação e tratamento de dados hidrológicos via Python e Power Query. Desenvolvimento de dashboards interativos em Power BI para suporte à decisão de clientes, e estruturação de formulários digitais de campo via Fielder e Report Builder. Verificação de consistência de bancos de dados utilizando HGA em conjunto com Python e SQL.</span>
+        <span data-lang-en>Hired full-time after the internship. Automating hydrological data compilation and treatment through Python and Power Query. Building interactive Power BI dashboards for client decision-making, and structuring digital field forms with Fielder and Report Builder. Running database consistency checks with HGA together with Python and SQL.</span>
+        <span data-lang-pt>Efetivado após o estágio. Automação da compilação e tratamento de dados hidrológicos via Python e Power Query. Desenvolvimento de dashboards interativos em Power BI para suporte à decisão de clientes, e estruturação de formulários digitais de campo via Fielder e Report Builder. Verificação de consistência de bancos de dados utilizando HGA em conjunto com Python e SQL.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date"><span data-lang-en>Jun 2025 — Jun 2026</span><span data-lang-pt>Jun 2025 — Jun 2026</span></div>
+    <div>
+      <div class="exp-role"><span data-lang-en>Data Management Intern</span><span data-lang-pt>Estagiário de Data Management</span></div>
+      <div class="exp-org"><span>Water Services and Technologies</span> · Belo Horizonte</div>
+      <div class="exp-desc">
+        <span data-lang-en>Automated hydrological data compilation and treatment with Python and Power Query, developed Power BI dashboards and digital field forms (Fielder, Report Builder), and ran database consistency checks with HGA, Python and SQL.</span>
+        <span data-lang-pt>Automação da compilação e tratamento de dados hidrológicos com Python e Power Query, desenvolvimento de dashboards em Power BI e formulários digitais de campo (Fielder, Report Builder), e verificação de consistência de bancos de dados com HGA, Python e SQL.</span>
       </div>
     </div>
   </div>
@@ -1072,7 +1098,7 @@
 </div>
 
 <footer>
-  <div class="footer-left">© 2025 João Gabriel Niquini Cordeiro · Chemical Engineer · UFMG</div>
+  <div class="footer-left">© 2026 João Gabriel Niquini Cordeiro · Chemical Engineer · UFMG</div>
   <div class="footer-right">Belo Horizonte, BR</div>
 </footer>
 
